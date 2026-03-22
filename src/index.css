@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+:root {
+  --primary-bg: #f5f5f5;
+  --secondary-bg: #f0f0f0;
+  --glass-bg: rgba(245, 245, 245, 0.1);
+  --border: #e0e0e0;
+  --border-hover: #c2c2c2;
+  --text: #000;
+  color-scheme: light;
+}
+
+.dark {
+  --primary-bg: #0a0a0a;
+  --secondary-bg: #0f0f0f;
+  --glass-bg: rgba(10, 10, 10, 0.1);
+  --border: #1b1b1b;
+  --border-hover: #2d2d2d;
+  --text: #fff;
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    transition: all 0.1s linear;
+  }
+
+  *:focus {
+    outline: none;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Manrope", sans-serif;
+  background-color: var(--primary-bg);
+  line-height: 1.7;
+  color: var(--text);
+}
+
+img {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+a:hover {
+  text-decoration: none !important;
+}
+
+/* Card gradient mask for images */
+.card-image-gradient {
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 40%,
+    rgba(0, 0, 0, 0.9) 55%,
+    rgba(0, 0, 0, 0.7) 70%,
+    rgba(0, 0, 0, 0.5) 80%,
+    rgba(0, 0, 0, 0.2) 90%,
+    rgba(0, 0, 0, 0.05) 95%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-repeat: no-repeat;
+  mask-size: cover;
+}
+
+.card-image-gradient-mj {
+  mask-image: linear-gradient(
+    to left,
+    rgba(0, 0, 0, 1) 40%,
+    rgba(0, 0, 0, 0.9) 55%,
+    rgba(0, 0, 0, 0.7) 70%,
+    rgba(0, 0, 0, 0.5) 80%,
+    rgba(0, 0, 0, 0.2) 90%,
+    rgba(0, 0, 0, 0.05) 95%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-repeat: no-repeat;
+  mask-size: cover;
+}
+
+@media (max-width: 640px) {
+  .card-image-gradient-mj {
+    mask-image: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 1) 40%,
+      rgba(0, 0, 0, 0.9) 55%,
+      rgba(0, 0, 0, 0.7) 70%,
+      rgba(0, 0, 0, 0.5) 80%,
+      rgba(0, 0, 0, 0.2) 90%,
+      rgba(0, 0, 0, 0.05) 95%,
+      rgba(0, 0, 0, 0) 100%
+    );
+  }
+
+  .my-journey-image {
+    object-position: 10% 10%;
+    height: 40vh !important;
+  }
+}
+
+/* Animated background blob */
+.animated-bg {
+  position: absolute;
+  top: 40%;
+  left: 15%;
+  transform: translate(-50%, -50%);
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle at center, #fff, #f8f8f8, transparent 70%);
+  border-radius: 50%;
+  filter: blur(150px);
+  opacity: 0.25;
+  z-index: 0;
+  animation: float 10s infinite ease-in-out;
+}
+
+@keyframes float {
+  0% {
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+  50% {
+    transform: translate(-50%, -52%) scale(0.7);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+}
+
+/* First letter drop cap */
+.first-letter-drop::first-letter {
+  font-size: 3.4rem;
+  font-weight: bold;
+  float: left;
+  margin-right: 8px;
+  line-height: 1;
+}
+
+/* Truncate to 2 lines */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Underline on hover */
+.underline-spaced {
+  display: inline-block;
+  padding-bottom: 1px;
+  border-bottom: 1px solid transparent;
+}
+.underline-spaced:hover {
+  border-bottom-color: currentColor;
+}
