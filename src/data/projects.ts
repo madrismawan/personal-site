@@ -89,8 +89,8 @@ export const projects: Project[] = [
       "Designed system architecture ready for future message queue adoption"
     ],
     href: "https://jli.jangkar.io/",
-    thumbnail: "/images/project/imvestland/1.png",
-    images: ["/images/project/imvestland/2.png","/images/project/imvestland/3.png"],
+    thumbnail: "/images/project/microservices/1.jpg",
+    images: ["/images/project/microservices/2.png","/images/project/microservices/3.png"],
     date: "2025-01-01",
   },
   {
